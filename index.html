@@ -2,449 +2,230 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Projeto Direitoria — Deypson</title>
+<title>Calculadora de Comissões - Aprobatum SDR</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
-body{background:#111;color:#f0f0f0;font-family:Arial,sans-serif;font-size:14px;line-height:1.6;min-height:100vh;}
-#hdr{background:#1a1a1a;border-bottom:1px solid #252525;position:sticky;top:0;z-index:100;}
-.hdr-top{display:flex;align-items:center;justify-content:space-between;padding:13px 28px;border-bottom:1px solid #222;}
-.logo{font-family:"Arial Black",Arial,sans-serif;font-size:19px;letter-spacing:3px;}
-.logo span{color:#e8661a;}
-.hdr-meta{display:flex;gap:14px;font-size:10px;color:#555;letter-spacing:1px;text-transform:uppercase;align-items:center;}
-.dot{width:6px;height:6px;border-radius:50%;background:#2ecc71;box-shadow:0 0 6px #2ecc71;display:inline-block;margin-right:5px;}
-.tabs{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 28px;}
-.tabs::-webkit-scrollbar{display:none;}
-.tb{background:none;border:none;color:#555;font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:11px 15px;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:color .18s,border-color .18s;}
-.tb:hover{color:#bbb;}
-.tb.on{color:#e8661a;border-bottom-color:#e8661a;}
-.pane{display:none;padding:36px 28px;max-width:1180px;margin:0 auto;}
-.pane.on{display:block;animation:fi .22s ease;}
-@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-.sh{margin-bottom:30px;}
-.slabel{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#e8661a;margin-bottom:6px;display:block;}
-.stitle{font-family:"Arial Black",Arial,sans-serif;font-size:38px;letter-spacing:2px;line-height:1;margin-bottom:8px;}
-.ssub{color:#777;font-size:14px;max-width:580px;}
-.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
-.card{background:#1a1a1a;border:1px solid #252525;border-radius:6px;padding:20px;transition:border-color .18s,transform .18s;}
-.card:hover{border-color:#e8661a;transform:translateY(-1px);}
-.ctag{font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:3px 8px;border-radius:3px;display:inline-block;margin-bottom:9px;}
-.ctitle{font-family:"Arial Black",Arial,sans-serif;font-size:14px;color:#fff;margin-bottom:6px;}
-.cbody{font-size:13px;color:#777;line-height:1.7;}
-.c-red{background:rgba(217,64,64,.14);color:#d94040;}
-.c-ora{background:rgba(232,102,26,.14);color:#e8661a;}
-.c-yel{background:rgba(212,160,23,.14);color:#d4a017;}
-.c-grn{background:rgba(46,204,113,.14);color:#2ecc71;}
-.c-blu{background:rgba(58,155,213,.14);color:#3a9bd5;}
-.c-pur{background:rgba(155,89,182,.14);color:#9b59b6;}
-.alert{border-left:3px solid #e8661a;background:rgba(232,102,26,.09);padding:13px 17px;border-radius:0 5px 5px 0;margin-bottom:20px;font-size:13px;line-height:1.7;}
-.acc{border:1px solid #252525;border-radius:6px;overflow:hidden;margin-bottom:6px;}
-.acc-h{background:#1a1a1a;padding:15px 20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;user-select:none;transition:background .18s;}
-.acc-h:hover{background:#202020;}
-.acc-hl{display:flex;align-items:center;gap:11px;}
-.acc-n{font-size:11px;color:#e8661a;font-weight:700;}
-.acc-t{font-size:14px;font-weight:700;}
-.acc-i{color:#444;font-size:17px;transition:transform .18s;}
-.acc.open .acc-i{transform:rotate(45deg);}
-.acc-b{display:none;padding:19px;background:#161616;border-top:1px solid #222;font-size:13px;color:#777;line-height:1.8;}
-.acc.open .acc-b{display:block;}
-.qb{border-left:3px solid #e8661a;padding:8px 13px;margin:9px 0;background:rgba(232,102,26,.09);border-radius:0 4px 4px 0;font-style:italic;color:#ccc;font-size:14px;}
-.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
-.pill{background:rgba(232,102,26,.11);color:#e8661a;border:1px solid rgba(232,102,26,.28);padding:4px 10px;border-radius:18px;font-size:12px;font-weight:700;}
-.srm{background:#e8661a;border-radius:7px;padding:17px 22px;margin-bottom:20px;display:flex;gap:22px;align-items:center;}
-.srm-item{text-align:center;}
-.srm-l{font-family:"Arial Black",Arial,sans-serif;font-size:36px;color:#111;line-height:1;}
-.srm-w{font-size:10px;font-weight:700;color:rgba(0,0,0,.5);text-transform:uppercase;letter-spacing:2px;margin-top:1px;}
-.srm-div{width:1px;height:42px;background:rgba(0,0,0,.18);}
-.srm-txt{flex:1;font-size:13px;color:#111;font-weight:600;line-height:1.65;}
-.dstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:9px;margin-bottom:22px;}
-.dcell{background:#1a1a1a;border:1px solid #252525;border-radius:5px;padding:11px 13px;}
-.dlbl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#444;margin-bottom:3px;}
-.dval{font-size:14px;font-weight:700;color:#fff;}
-.dval.g{color:#2ecc71;}.dval.o{color:#e8661a;}.dval.y{color:#d4a017;}
-.cc{background:#1a1a1a;border:1px solid #252525;border-radius:6px;overflow:hidden;margin-bottom:9px;transition:border-color .18s;}
-.cc:hover{border-color:#e8661a;}
-.cc-hdr{padding:17px 21px;display:flex;align-items:flex-start;gap:13px;cursor:pointer;user-select:none;}
-.cc-num{font-family:"Arial Black",Arial,sans-serif;font-size:27px;color:#e8661a;line-height:1;min-width:34px;}
-.cc-meta{flex:1;}
-.cc-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;}
-.tag{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:2px 7px;border-radius:3px;}
-.t-o{background:rgba(232,102,26,.14);color:#e8661a;}
-.t-b{background:rgba(58,155,213,.14);color:#3a9bd5;}
-.t-g{background:rgba(46,204,113,.14);color:#2ecc71;}
-.t-r{background:rgba(217,64,64,.14);color:#d94040;}
-.t-p{background:rgba(155,89,182,.14);color:#9b59b6;}
-.t-y{background:rgba(212,160,23,.14);color:#d4a017;}
-.cc-title{font-family:"Arial Black",Arial,sans-serif;font-size:14px;color:#fff;}
-.cc-xi{color:#333;font-size:17px;transition:transform .18s;margin-top:2px;}
-.cc.open .cc-xi{transform:rotate(45deg);}
-.cc-body{display:none;padding:0 21px 20px 68px;border-top:1px solid #222;padding-top:17px;}
-.cc.open .cc-body{display:block;}
-.cblk{background:#0d0d0d;border:1px solid #222;border-radius:5px;padding:13px 15px;font-family:"Courier New",monospace;font-size:12px;line-height:1.9;margin:9px 0;}
-.cl{color:#444;}.cw{color:#555;}.cs{color:#e8661a;}.cr{color:#2ecc71;}
-.funnel{display:flex;flex-direction:column;align-items:center;max-width:620px;margin:0 auto;}
-.fl{border-radius:7px;padding:19px 24px;border:1px solid #252525;transition:border-color .18s;width:100%;}
-.fl:hover{border-color:#e8661a;}
-.fl1{background:#1e1210;border-color:rgba(232,102,26,.48);}
-.fl2{background:#1a1510;border-color:rgba(232,102,26,.32);width:88%;}
-.fl3{background:#141a10;border-color:rgba(232,102,26,.2);width:76%;}
-.fl4{background:#101414;border-color:rgba(232,102,26,.13);width:64%;}
-.fbadge{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#e8661a;margin-bottom:4px;}
-.fprod{font-family:"Arial Black",Arial,sans-serif;font-size:15px;margin-bottom:3px;}
-.fpr{font-family:"Arial Black",Arial,sans-serif;font-size:25px;color:#e8661a;}
-.fdesc{font-size:12px;color:#666;margin-top:4px;}
-.farr{display:flex;flex-direction:column;align-items:center;padding:5px 0;gap:2px;}
-.farr-lbl{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#3a3a3a;margin-bottom:2px;}
-.farr-line{width:1px;height:18px;background:linear-gradient(to bottom,#e8661a,transparent);}
-.fmet{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:26px;max-width:620px;margin-left:auto;margin-right:auto;}
-.fmc{background:#1a1a1a;border:1px solid #252525;border-radius:5px;padding:13px;text-align:center;}
-.fml{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#444;margin-bottom:4px;}
-.fmv{font-family:"Arial Black",Arial,sans-serif;font-size:21px;color:#e8661a;}
-.clb{margin-bottom:24px;}
-.clb-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;padding-bottom:8px;border-bottom:1px solid #1e1e1e;}
-.clb-t{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:8px;}
-.pbw{background:#1e1e1e;border-radius:4px;height:4px;width:128px;overflow:hidden;}
-.pb{height:100%;border-radius:4px;background:#e8661a;transition:width .28s;}
-.ptx{font-size:9px;color:#444;margin-left:6px;}
-.ci{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border-radius:5px;border:1px solid transparent;cursor:pointer;margin-bottom:2px;transition:background .13s,border-color .13s;}
-.ci:hover{background:#191919;border-color:#252525;}
-.ci.done{opacity:.35;}
-.cbox{width:15px;height:15px;border:1.5px solid #2d2d2d;border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:background .13s,border-color .13s;}
-.ci.done .cbox{background:#e8661a;border-color:#e8661a;}
-.cbox svg{display:none;}
-.ci.done .cbox svg{display:block;}
-.ctxt{flex:1;}
-.cdesc{font-size:13px;font-weight:600;}
-.ci.done .cdesc{text-decoration:line-through;color:#3a3a3a;}
-.cmeta{display:flex;gap:6px;margin-top:3px;flex-wrap:wrap;}
-.rt{font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;border-radius:3px;}
-.rd{background:rgba(232,102,26,.13);color:#e8661a;}
-.rj{background:rgba(58,155,213,.13);color:#3a9bd5;}
-.rm{background:rgba(46,204,113,.13);color:#2ecc71;}
-.rl{background:rgba(155,89,182,.13);color:#9b59b6;}
-.tt{font-size:9px;color:#3a3a3a;padding:2px 6px;background:#1a1a1a;border-radius:3px;}
-.sb{display:inline-flex;align-items:center;gap:4px;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:3px;}
-.sa{background:rgba(46,204,113,.13);color:#2ecc71;}
-.sw{background:rgba(212,160,23,.13);color:#d4a017;}
-.sp{background:rgba(217,64,64,.13);color:#d94040;}
-.tl{display:flex;flex-direction:column;margin:16px 0;}
-.tli{display:flex;gap:13px;padding-bottom:16px;position:relative;}
-.tli:not(:last-child)::before{content:"";position:absolute;left:12px;top:25px;bottom:0;width:1px;background:#222;}
-.tld{width:25px;height:25px;border-radius:50%;background:#161616;border:2px solid #e8661a;display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;}
-.tldi{width:7px;height:7px;border-radius:50%;background:#e8661a;}
-.tlc{padding-top:1px;}
-.tll{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#e8661a;margin-bottom:3px;}
-.tlt{font-size:13px;color:#777;}
-.ml{display:flex;flex-direction:column;gap:6px;}
-.mi{background:#1a1a1a;border:1px solid #252525;border-radius:5px;padding:10px 13px;display:flex;align-items:flex-start;gap:10px;}
-.mn{font-size:13px;font-weight:700;}.ms{font-size:12px;color:#555;margin-top:1px;}
-.yt-insight{background:linear-gradient(135deg,#1a1a1a,#1a1208);border:1px solid rgba(232,102,26,.28);border-radius:7px;padding:22px 26px;margin-bottom:22px;position:relative;overflow:hidden;}
-.yt-insight::before{content:'"';position:absolute;right:18px;top:6px;font-family:"Arial Black",Arial,sans-serif;font-size:100px;color:#e8661a;opacity:.07;line-height:1;}
-.yt-insight p{font-size:15px;line-height:1.75;font-weight:600;}
-.cads{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:22px;}
-.cadc{background:#1a1a1a;border:1px solid #252525;border-radius:5px;padding:13px;text-align:center;}
-.cadv{font-family:"Arial Black",Arial,sans-serif;font-size:17px;color:#e8661a;margin-bottom:1px;}
-.cads2{font-size:11px;color:#555;}
-.seoblk{background:#0d0d0d;border:1px solid #222;border-radius:7px;padding:17px 21px;font-family:"Courier New",monospace;font-size:12px;line-height:1.95;margin-top:16px;}
-.sk{color:#e8661a;}.ss{color:#444;}.sv{color:#e0e0e0;}.sc{color:#2d2d2d;}
-.btn{display:inline-flex;align-items:center;gap:5px;background:rgba(232,102,26,.11);color:#e8661a;border:1px solid rgba(232,102,26,.28);padding:5px 11px;border-radius:4px;font-size:10px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .18s;margin-top:9px;}
-.btn:hover{background:rgba(232,102,26,.2);}
-/* Linha Editorial sub-tabs */
-.le-tabs{display:flex;gap:3px;margin-bottom:18px;}
-.le-tb{background:#1a1a1a;border:1px solid #252525;border-radius:4px;color:#555;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:8px 15px;cursor:pointer;transition:all .18s;}
-.le-tb:hover{color:#bbb;}
-.le-tb.on{background:rgba(232,102,26,.13);color:#e8661a;border-color:rgba(232,102,26,.38);}
-.le-pane{display:none;}
-.le-pane.on{display:block;animation:fi .2s ease;}
-.le-card{background:#1a1a1a;border:1px solid #252525;border-left:3px solid #e8661a;border-radius:0 6px 6px 0;padding:15px 19px;margin-bottom:7px;transition:border-left-color .18s;}
-.le-card:hover{border-left-color:#fff;}
-.le-card-top{display:flex;align-items:center;gap:9px;margin-bottom:6px;}
-.le-n{font-family:"Arial Black",Arial,sans-serif;font-size:21px;color:#e8661a;min-width:30px;}
-.le-info{flex:1;}
-.le-title{font-size:14px;font-weight:700;margin-bottom:3px;}
-.le-meta{font-size:12px;color:#555;}
-@media(max-width:768px){
-  .hdr-top{padding:10px 14px;}.tabs{padding:0 14px;}.pane{padding:20px 14px;}
-  .g2,.g3{grid-template-columns:1fr;}.stitle{font-size:27px;}
-  .srm{flex-wrap:wrap;gap:13px;}.dstrip{grid-template-columns:repeat(2,1fr);}
-  .fl2,.fl3,.fl4{width:100%;}.fmet{grid-template-columns:1fr;}
-  .cads{grid-template-columns:repeat(2,1fr);}.cc-body{padding-left:21px;}
-}
+  body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 20px; }
+  h1 { color: #1a1a2e; font-size: 22px; margin-bottom: 4px; }
+  h2 { color: #444; font-size: 15px; font-weight: normal; margin-bottom: 24px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1100px; }
+  .card { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .card h3 { margin: 0 0 16px 0; font-size: 14px; color: #666; text-transform: uppercase; letter-spacing: 0.5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { background: #1a1a2e; color: white; padding: 10px 12px; text-align: left; font-weight: 600; }
+  td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f9f9f9; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .badge-red { background: #ffe5e5; color: #cc0000; }
+  .badge-yellow { background: #fff8e1; color: #b07800; }
+  .badge-green { background: #e8f5e9; color: #2e7d32; }
+  .badge-gray { background: #f0f0f0; color: #555; }
+  .scenario-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; max-width: 1100px; margin-top: 20px; }
+  .scenario { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-top: 4px solid; }
+  .scenario.fraco { border-color: #cc0000; }
+  .scenario.medio { border-color: #f59e0b; }
+  .scenario.bom { border-color: #16a34a; }
+  .scenario h3 { margin: 0 0 4px 0; font-size: 16px; }
+  .scenario .vendas { font-size: 28px; font-weight: 700; margin: 8px 0; }
+  .scenario .row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+  .scenario .row:last-child { border-bottom: none; }
+  .scenario .row .label { color: #666; }
+  .scenario .row .value { font-weight: 600; }
+  .scenario .row .deduction { color: #cc0000; font-size: 12px; }
+  .scenario .total { background: #f9f9f9; border-radius: 8px; padding: 12px; margin-top: 12px; text-align: center; }
+  .scenario .total .label { font-size: 12px; color: #888; }
+  .scenario .total .value { font-size: 22px; font-weight: 700; margin-top: 2px; }
+  .full-width { max-width: 1100px; margin-top: 20px; }
+  .lancamento { background: #1a1a2e; color: white; border-radius: 10px; padding: 24px; }
+  .lancamento h3 { color: #f0f0f0; margin: 0 0 16px 0; }
+  .lancamento table th { background: #2d2d4e; }
+  .lancamento table td { color: #e0e0e0; border-color: #2d2d4e; }
+  .lancamento table tr:hover td { background: #2d2d4e; }
+  .highlight { color: #fbbf24; font-weight: 700; }
+  .note { background: #fff8e1; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 4px; font-size: 13px; color: #555; max-width: 1100px; margin-top: 16px; }
+  .note-red { background: #ffe5e5; border-left: 4px solid #cc0000; padding: 12px 16px; border-radius: 4px; font-size: 13px; color: #555; max-width: 1100px; margin-top: 8px; }
+  .taxa-tag { font-size: 11px; color: #cc0000; background: #ffe5e5; padding: 2px 6px; border-radius: 4px; margin-left: 6px; }
 </style>
 </head>
 <body>
-<div id="hdr">
-  <div class="hdr-top">
-    <div class="logo">PROJETO <span>DIREITORIA</span></div>
-    <div class="hdr-meta"><span><span class="dot"></span>ATIVO</span><span>Deypson Oliveira</span><span>Mai 2026</span></div>
+
+<h1>💰 Calculadora de Comissões — SDR Aprobatum</h1>
+<h2>Fixo: R$1.000/mês &nbsp;|&nbsp; Variável escalonado por volume &nbsp;|&nbsp; Valores já descontados a taxa da plataforma (4,4% + R$2)</h2>
+
+<div class="grid">
+  <!-- Tabela de produtos -->
+  <div class="card">
+    <h3>📦 Produtos — Valor Bruto → Líquido</h3>
+    <table>
+      <tr><th>Plano</th><th>Bruto</th><th>Taxa Plataforma</th><th>Líquido</th></tr>
+      <tr>
+        <td>12 meses</td>
+        <td><span style="color:#888;text-decoration:line-through">R$1.997</span></td>
+        <td><span style="color:#cc0000">– R$90</span></td>
+        <td><strong>R$1.907</strong></td>
+      </tr>
+      <tr>
+        <td>6 meses</td>
+        <td><span style="color:#888;text-decoration:line-through">R$1.397</span></td>
+        <td><span style="color:#cc0000">– R$63</span></td>
+        <td><strong>R$1.334</strong></td>
+      </tr>
+      <tr>
+        <td>3 meses</td>
+        <td><span style="color:#888;text-decoration:line-through">R$897</span></td>
+        <td><span style="color:#cc0000">– R$41</span></td>
+        <td><strong>R$856</strong></td>
+      </tr>
+      <tr style="background:#f9f9f9">
+        <td colspan="3"><strong>Ticket Médio Líquido (60/30/10%)</strong></td>
+        <td><strong>R$1.630</strong></td>
+      </tr>
+    </table>
   </div>
-  <div class="tabs">
-    <button class="tb on"  onclick="openTab(event,'diagnostico')">Diagn&#243;stico</button>
-    <button class="tb"     onclick="openTab(event,'primer')">Primer Brand</button>
-    <button class="tb"     onclick="openTab(event,'editorial')">Linha Editorial</button>
-    <button class="tb"     onclick="openTab(event,'videos')">Os 10 V&#237;deos</button>
-    <button class="tb"     onclick="openTab(event,'funil')">Funil</button>
-    <button class="tb"     onclick="openTab(event,'checklist')">Checklist</button>
-    <button class="tb"     onclick="openTab(event,'tjce')">TJCE</button>
-    <button class="tb"     onclick="openTab(event,'bb')">Banco do Brasil</button>
-    <button class="tb"     onclick="openTab(event,'youtube')">YouTube</button>
+
+  <!-- Tabela de escalonamento -->
+  <div class="card">
+    <h3>📈 Comissão Escalonada (sobre valor líquido)</h3>
+    <table>
+      <tr><th>Faixa de Vendas</th><th>Comissão</th><th>Ganho/Venda</th></tr>
+      <tr>
+        <td>1 a 10 vendas</td>
+        <td><span class="badge badge-red">3%</span></td>
+        <td>~R$49/venda</td>
+      </tr>
+      <tr>
+        <td>11 a 30 vendas</td>
+        <td><span class="badge badge-yellow">5%</span></td>
+        <td>~R$82/venda</td>
+      </tr>
+      <tr>
+        <td>Acima de 30 vendas</td>
+        <td><span class="badge badge-green">6%</span></td>
+        <td>~R$98/venda</td>
+      </tr>
+    </table>
   </div>
 </div>
 
-<!-- ===== ABA 1 DIAGNOSTICO ===== -->
-<div id="diagnostico" class="pane on">
-  <div class="sh"><span class="slabel">01 / Situa&#231;&#227;o atual</span><h1 class="stitle">DIAGN&#211;STICO</h1><p class="ssub">Onde o projeto est&#225; agora. Problemas identificados com prioridade de resolu&#231;&#227;o.</p></div>
-  <div class="g2">
-    <div class="card"><span class="ctag c-red">&#128308; Cr&#237;tico</span><div class="ctitle">Funil Errado</div><div class="cbody">Front entrega demais por R$97. Sem espa&#231;o para upsell. Margem asfixiante. CPA invi&#225;vel para crescimento sustent&#225;vel.</div></div>
-    <div class="card"><span class="ctag c-red">&#128308; Cr&#237;tico</span><div class="ctitle">Edital Frio</div><div class="cbody">BB e TJCE dependem de edital. 80% do resultado depende de acertar o momento. Energia dispersa em m&#250;ltiplos produtos simult&#226;neos.</div></div>
-    <div class="card"><span class="ctag c-ora">&#128992; Importante</span><div class="ctitle">Presen&#231;a Fraca</div><div class="cbody">&#218;ltimo post: 22 de abril. Sem const&#226;ncia = sem confian&#231;a. 77k seguidores que n&#227;o lembram quem &#233; o Deypson quando o edital abre.</div></div>
-    <div class="card"><span class="ctag c-ora">&#128992; Importante</span><div class="ctitle">Opera&#231;&#227;o Sem Dono</div><div class="cbody">Deypson ainda no operacional. Material incompleto na plataforma. Time sem processo definido. Energia no lugar errado.</div></div>
-    <div class="card"><span class="ctag c-yel">&#128993; M&#233;dio prazo</span><div class="ctitle">Produto Sem Onboarding</div><div class="cbody">Aluno abre o produto, n&#227;o entende como usar, pede reembolso. Sem v&#237;deo introdut&#243;rio. Sem sequ&#234;ncia de WhatsApp nos primeiros 3 dias.</div></div>
-    <div class="card" style="background:linear-gradient(135deg,#1a1208,#1a1a1a);border-color:rgba(232,102,26,.22)"><span class="ctag c-ora">Pr&#243;ximo passo</span><div class="ctitle" style="color:#e8661a">O plano come&#231;a aqui</div><div class="cbody">Cada problema acima tem solu&#231;&#227;o mapeada nas abas seguintes. Funil, Primer Brand, Conte&#250;dos e Checklist atacam em ordem de impacto.</div></div>
+<!-- Cenários mensais -->
+<div class="scenario-grid">
+  <div class="scenario fraco">
+    <h3>😐 Vendedor Fraco</h3>
+    <div class="vendas" style="color:#cc0000">10 vendas/mês</div>
+    <div class="row">
+      <span class="label">Receita líquida</span>
+      <span class="value">R$16.300</span>
+    </div>
+    <div class="row">
+      <span class="label">Comissão (3% × 10)</span>
+      <span class="value">R$489</span>
+    </div>
+    <div class="row">
+      <span class="label">Fixo</span>
+      <span class="value">R$1.000</span>
+    </div>
+    <div class="row">
+      <span class="label">Custo sobre receita líq.</span>
+      <span class="value">9,1%</span>
+    </div>
+    <div class="total">
+      <div class="label">TOTAL RECEBIDO PELO SDR</div>
+      <div class="value" style="color:#cc0000">R$1.489</div>
+    </div>
+  </div>
+
+  <div class="scenario medio">
+    <h3>👍 Vendedor Mediano</h3>
+    <div class="vendas" style="color:#b07800">25 vendas/mês</div>
+    <div class="row">
+      <span class="label">Receita líquida</span>
+      <span class="value">R$40.750</span>
+    </div>
+    <div class="row">
+      <span class="label">Comissão (3%×10 + 5%×15)</span>
+      <span class="value">R$1.712</span>
+    </div>
+    <div class="row">
+      <span class="label">Fixo</span>
+      <span class="value">R$1.000</span>
+    </div>
+    <div class="row">
+      <span class="label">Custo sobre receita líq.</span>
+      <span class="value">6,7%</span>
+    </div>
+    <div class="total">
+      <div class="label">TOTAL RECEBIDO PELO SDR</div>
+      <div class="value" style="color:#b07800">R$2.712</div>
+    </div>
+  </div>
+
+  <div class="scenario bom">
+    <h3>🚀 Vendedor Bom</h3>
+    <div class="vendas" style="color:#16a34a">45 vendas/mês</div>
+    <div class="row">
+      <span class="label">Receita líquida</span>
+      <span class="value">R$73.350</span>
+    </div>
+    <div class="row">
+      <span class="label">Comissão (3%+5%+6%)</span>
+      <span class="value">R$3.586</span>
+    </div>
+    <div class="row">
+      <span class="label">Fixo</span>
+      <span class="value">R$1.000</span>
+    </div>
+    <div class="row">
+      <span class="label">Custo sobre receita líq.</span>
+      <span class="value">6,3%</span>
+    </div>
+    <div class="total">
+      <div class="label">TOTAL RECEBIDO PELO SDR</div>
+      <div class="value" style="color:#16a34a">R$4.586</div>
+    </div>
   </div>
 </div>
 
-<!-- ===== ABA 2 PRIMER BRAND ===== -->
-<div id="primer" class="pane">
-  <div class="sh"><span class="slabel">02 / Identidade</span><h1 class="stitle">PRIMER BRAND</h1><p class="ssub">O Deypson tem credencial, tem m&#233;todo, tem hist&#243;ria. O p&#250;blico ainda n&#227;o sente isso de forma visceral. Falta Primal Branding &#8212; um sistema que transforma o Deypson em uma marca que cola na cabe&#231;a do concurseiro.</p></div>
-  <div class="srm">
-    <div class="srm-item"><div class="srm-l">S</div><div class="srm-w">Significado</div></div>
-    <div class="srm-div"></div>
-    <div class="srm-item"><div class="srm-l">R</div><div class="srm-w">Repeti&#231;&#227;o</div></div>
-    <div class="srm-div"></div>
-    <div class="srm-item"><div class="srm-l">M</div><div class="srm-w">Mem&#243;ria</div></div>
-    <div class="srm-txt">A f&#243;rmula que transforma uma presen&#231;a online em uma marca que o p&#250;blico carrega. Cada elemento abaixo ativa um dos tr&#234;s pilares.</div>
-  </div>
-  <div class="acc" onclick="toggleAcc(this)"><div class="acc-h"><div class="acc-hl"><span class="acc-n">01</span><span class="acc-t">Hist&#243;ria de Cria&#231;&#227;o</span></div><span class="acc-i">+</span></div><div class="acc-b">Sobradinho, periferia de Bras&#237;lia. Trabalhava 8h por dia. Carnaval 2021: trancado no quarto enquanto Bras&#237;lia festejava. 50 quest&#245;es por dia. 45 dias depois: posse. 4 concursos federais antes dos 22 anos.<div class="qb">&#8220;Um Carnaval de sacrif&#237;cio me deu todos os Carnavais depois.&#8221;</div>Esse &#233; o bord&#227;o &#226;ncora. Deve abrir todo conte&#250;do de origens e aparecer no perfil.</div></div>
-  <div class="acc" onclick="toggleAcc(this)"><div class="acc-h"><div class="acc-hl"><span class="acc-n">02</span><span class="acc-t">Sistema de Cren&#231;as</span></div><span class="acc-i">+</span></div><div class="acc-b"><strong style="color:#ddd">O que o Deypson acredita:</strong><ul style="margin:8px 0 8px 15px;line-height:2.1"><li>2 horas estrat&#233;gicas &gt; 8 horas dispersas</li><li>Motiva&#231;&#227;o dura 3 dias. M&#233;todo dura 90.</li><li>Concurso n&#227;o &#233; sobre ler. &#201; sobre fazer certo.</li><li>Aprova&#231;&#227;o para quem trabalha 8h &#8212; n&#227;o para quem tem tempo integral.</li></ul><strong style="color:#ddd">Inimigo em comum:</strong> coaching motivacional vazio / PDF de 800 p&#225;ginas / professor que nunca fez concurso.<br><br><em>O inimigo une a tribo. Sem inimigo, n&#227;o h&#225; tribo.</em></div></div>
-  <div class="acc" onclick="toggleAcc(this)"><div class="acc-h"><div class="acc-hl"><span class="acc-n">03</span><span class="acc-t">&#205;cones e S&#237;mbolos</span></div><span class="acc-i">+</span></div><div class="acc-b"><strong style="color:#ddd">ResuMAX</strong> = folha A4. S&#237;mbolo de objetividade extrema &#8212; tudo em uma folha, nada de desperd&#237;cio.<br><br>&#128203; s&#237;mbolo da tribo nos estudos&nbsp;&nbsp;|&nbsp;&nbsp;&#127942; s&#237;mbolo de aprova&#231;&#227;o<br><br>Identidade visual laranja + preto em todos os formatos. Consist&#234;ncia visual = mem&#243;ria.</div></div>
-  <div class="acc" onclick="toggleAcc(this)"><div class="acc-h"><div class="acc-hl"><span class="acc-n">04</span><span class="acc-t">Rituais</span></div><span class="acc-i">+</span></div><div class="acc-b"><ul style="margin:7px 0 7px 15px;line-height:2.1"><li>Caixinha de perguntas toda ter&#231;a e quinta</li><li>Stories de bastidor toda quarta</li><li>&#8220;50 quest&#245;es por dia&#8221; repetido como ritual &#8212; n&#227;o meta, ritual</li><li>Abertura padr&#227;o: <em>&#8220;Aprovado em 4 antes dos 22. Trabalhando 8 horas por dia.&#8221;</em></li></ul>Rituais criam previsibilidade. O p&#250;blico volta porque sabe o que vai encontrar.</div></div>
-  <div class="acc" onclick="toggleAcc(this)"><div class="acc-h"><div class="acc-hl"><span class="acc-n">05</span><span class="acc-t">Nome da Tribo</span></div><span class="acc-i">+</span></div><div class="acc-b"><div style="font-family:'Arial Black',Arial,sans-serif;font-size:30px;color:#e8661a;letter-spacing:3px;margin-bottom:8px">TROPA DO M&#201;TODO</div>Quem estuda com o CronoMAX n&#227;o &#233; &#8220;aluno&#8221;. &#201; membro da Tropa do M&#233;todo.<br><br>Pertencimento &gt; produto. A marca que cria tribo tem LTV infinito.</div></div>
-  <div class="acc" onclick="toggleAcc(this)"><div class="acc-h"><div class="acc-hl"><span class="acc-n">06</span><span class="acc-t">Linguagem e Jarg&#245;es</span></div><span class="acc-i">+</span></div><div class="acc-b">Palavras que s&#243; quem est&#225; na tribo entende. Devem aparecer em todo conte&#250;do.<div class="pills"><span class="pill">S&#243; executa</span><span class="pill">Folha &#250;nica</span><span class="pill">Modo Carnaval</span><span class="pill">50 por dia</span><span class="pill">Estudar o certo, n&#227;o estudar mais</span><span class="pill">Pare de ser a zebra</span><span class="pill">Motiva&#231;&#227;o dura 3 dias. M&#233;todo dura 90.</span></div></div></div>
-  <div class="acc" onclick="toggleAcc(this)"><div class="acc-h"><div class="acc-hl"><span class="acc-n">07</span><span class="acc-t">L&#237;der com Plano</span></div><span class="acc-i">+</span></div><div class="acc-b">O plano &#233; o CronoMAX. 90 dias. 2 horas por dia. Todo o edital condensado. Zero achismo. S&#243; executa.<div class="qb">847 alunos aprovados. O plano funciona. O l&#237;der j&#225; comprovou.</div>O expert que tem o plano certo nunca precisa vender com for&#231;a. O plano vende sozinho.</div></div>
-</div>
-
-<!-- ===== ABA 3 LINHA EDITORIAL ===== -->
-<div id="editorial" class="pane">
-  <div class="sh"><span class="slabel">03 / Estrat&#233;gia de conte&#250;do</span><h1 class="stitle">LINHA EDITORIAL</h1><p class="ssub">Conte&#250;dos organizados por etapa de funil. Cada n&#237;vel tem objetivo, formato e frequ&#234;ncia espec&#237;ficos.</p></div>
-  <div class="le-tabs">
-    <button class="le-tb on" onclick="openLeTab(event,'tofu')">TOFU &#8212; Topo do Funil</button>
-    <button class="le-tb"    onclick="openLeTab(event,'mofu')">MOFU &#8212; Meio do Funil</button>
-    <button class="le-tb"    onclick="openLeTab(event,'bofu')">BOFU &#8212; Fundo do Funil</button>
-  </div>
-  <div id="tofu" class="le-pane on">
-    <div class="alert"><strong>Objetivo TOFU:</strong> Alcance m&#225;ximo. Trazer novos concurseiros para o perfil. Conte&#250;do que viraliza e gera saves/compartilhamentos.</div>
-    <div class="le-card"><div class="le-card-top"><div class="le-n">01</div><div class="le-info"><div class="le-title">Tier List: Melhores Concursos 2026</div><div class="le-meta"><span class="tag t-o">Tier List</span> <span class="tag t-b">Reels 60&#8211;90s</span> <span class="tag t-g">Alcance</span></div></div></div><div style="font-size:13px;color:#666">Rankar concursos ao vivo cria opini&#227;o + discord&#226;ncia nos coment&#225;rios. Perfeito para alcance org&#226;nico. Sempre citar TJCE e BB no topo da lista.</div></div>
-    <div class="le-card"><div class="le-card-top"><div class="le-n">02</div><div class="le-info"><div class="le-title">Tier List: Formas de Estudar</div><div class="le-meta"><span class="tag t-o">Tier List</span> <span class="tag t-b">Reels 60s</span> <span class="tag t-g">Viraliza&#231;&#227;o</span></div></div></div><div style="font-size:13px;color:#666">&#8220;Seu m&#233;todo est&#225; no tier lixo?&#8221; &#8212; provoca&#231;&#227;o que gera identifica&#231;&#227;o e coment&#225;rios defensivos. Alta taxa de compartilhamento.</div></div>
-    <div class="le-card"><div class="le-card-top"><div class="le-n">03</div><div class="le-info"><div class="le-title">Top 5 Concursos 2026 com Urg&#234;ncia</div><div class="le-meta"><span class="tag t-o">Lista</span> <span class="tag t-b">Reels 60s</span> <span class="tag t-r">Urg&#234;ncia</span></div></div></div><div style="font-size:13px;color:#666">Gancho com inscri&#231;&#227;o aberta agora. Converte alcance em busca ativa do perfil do Deypson.</div></div>
-    <div class="le-card"><div class="le-card-top"><div class="le-n">04</div><div class="le-info"><div class="le-title">7 Sites Gratuitos para Estudar (Carrossel)</div><div class="le-meta"><span class="tag t-b">Carrossel</span> <span class="tag t-g">Salvamento</span></div></div></div><div style="font-size:13px;color:#666">CTA de salvar no gancho. Alta taxa de saves = alcance maior no algoritmo.</div></div>
-    <div class="le-card"><div class="le-card-top"><div class="le-n">05</div><div class="le-info"><div class="le-title">Piada Interna da Tropa</div><div class="le-meta"><span class="tag t-p">Humor</span> <span class="tag t-g">Pertencimento</span></div></div></div><div style="font-size:13px;color:#666">&#8220;Comprar PDF que nunca vai abrir mas te d&#225; sensa&#231;&#227;o de preparo &#8212; cl&#225;ssico.&#8221; Identifica&#231;&#227;o imediata. Quem ri compartilha.</div></div>
-  </div>
-  <div id="mofu" class="le-pane">
-    <div class="alert"><strong>Objetivo MOFU:</strong> Aprofundamento. Transformar seguidor em f&#227;. Conte&#250;do que cria autoridade, conex&#227;o emocional e aquece para a compra.</div>
-    <div class="le-card"><div class="le-card-top"><div class="le-n">01</div><div class="le-info"><div class="le-title">Voc&#234; n&#227;o reprovou por falta de esfor&#231;o</div><div class="le-meta"><span class="tag t-o">Motivacional</span> <span class="tag t-b">Reels 60&#8211;90s</span> <span class="tag t-y">Conex&#227;o Emocional</span></div></div></div><div style="font-size:13px;color:#666">&#8220;Voc&#234; n&#227;o reprovou por falta de esfor&#231;o. Reprovou por falta de m&#233;todo.&#8221; Diagn&#243;stico real transforma seguidor em lead quente.</div></div>
-    <div class="le-card"><div class="le-card-top"><div class="le-n">02</div><div class="le-info"><div class="le-title">5 Coisas Que Me Fizeram Passar</div><div class="le-meta"><span class="tag t-o">Autoridade</span> <span class="tag t-b">Reels 90s</span></div></div></div><div style="font-size:13px;color:#666">&#8220;A primeira coisa que fiz foi parar de estudar muito &#8212; e a&#237; passei.&#8221; Contra-intuitivo no gancho = autoridade instant&#226;nea.</div></div>
-    <div class="le-card"><div class="le-card-top"><div class="le-n">03</div><div class="le-info"><div class="le-title">Desabafo Coletivo</div><div class="le-meta"><span class="tag t-p">Conex&#227;o</span> <span class="tag t-b">Reels 60s</span> <span class="tag t-g">Inbox</span></div></div></div><div style="font-size:13px;color:#666">&#8220;Quinta-feira &#224; noite. Cheguei do trabalho. Abri o material.&#8221; Cena real. Gera coment&#225;rios e DMs = relacionamento com a base.</div></div>
-    <div class="le-card"><div class="le-card-top"><div class="le-n">04</div><div class="le-info"><div class="le-title">React do Chefe</div><div class="le-meta"><span class="tag t-r">Inimigo Comum</span> <span class="tag t-b">Reels 60s</span> <span class="tag t-g">Viraliza&#231;&#227;o</span></div></div></div><div style="font-size:13px;color:#666">&#8220;Vou te dizer uma coisa sobre esse chefe &#8212; ele est&#225; correto em uma coisa.&#8221; O inimigo une a tribo. Alta viraliza&#231;&#227;o por identifica&#231;&#227;o.</div></div>
-    <div class="le-card"><div class="le-card-top"><div class="le-n">05</div><div class="le-info"><div class="le-title">An&#225;lise de Edital TJCE &#8212; org&#226;nico semanal</div><div class="le-meta"><span class="tag t-o">An&#225;lise</span> <span class="tag t-b">Reels 90s</span> <span class="tag t-r">Urg&#234;ncia</span></div></div></div><div style="font-size:13px;color:#666">Conte&#250;do 2x/semana espec&#237;fico sobre TJCE enquanto inscri&#231;&#245;es estiverem abertas. Direciona para o produto com CTA direto.</div></div>
-  </div>
-  <div id="bofu" class="le-pane">
-    <div class="alert"><strong>Objetivo BOFU:</strong> Convers&#227;o direta. Conte&#250;do que cria urg&#234;ncia e direciona para a compra. Usado perto das inscri&#231;&#245;es e lan&#231;amentos.</div>
-    <div class="le-card"><div class="le-card-top"><div class="le-n">01</div><div class="le-info"><div class="le-title">TJCE &#8212; Edital Saiu, 79 Dias para a Prova</div><div class="le-meta"><span class="tag t-r">Urg&#234;ncia Real</span> <span class="tag t-b">Reels 60s</span> <span class="tag t-o">Convers&#227;o</span></div></div></div><div style="font-size:13px;color:#666">&#8220;79 dias. &#201; o tempo que voc&#234; tem entre hoje e a prova do TJCE. Chega pra passar?&#8221; Contagem regressiva transforma data em press&#227;o real. CTA direto para o produto.</div></div>
-    <div class="le-card"><div class="le-card-top"><div class="le-n">02</div><div class="le-info"><div class="le-title">Demonstra&#231;&#227;o ao Vivo do CronoMAX</div><div class="le-meta"><span class="tag t-o">Demonstra&#231;&#227;o</span> <span class="tag t-b">Reels 90s</span></div></div></div><div style="font-size:13px;color:#666">Mostrar a folha A4 real. O cronograma preenchido. O avatar entende o produto antes de ver o pre&#231;o. Convers&#227;o mais f&#225;cil.</div></div>
-    <div class="le-card"><div class="le-card-top"><div class="le-n">03</div><div class="le-info"><div class="le-title">Prova Social: Aprovados da Tropa</div><div class="le-meta"><span class="tag t-g">Prova Social</span> <span class="tag t-b">Stories</span> <span class="tag t-o">Convers&#227;o</span></div></div></div><div style="font-size:13px;color:#666">847 aprovados. Print de congratula&#231;&#245;es, nomes, concursos. Stories frequentes com aprova&#231;&#245;es reais. Quebra obje&#231;&#227;o de desconfian&#231;a.</div></div>
-    <div class="le-card"><div class="le-card-top"><div class="le-n">04</div><div class="le-info"><div class="le-title">ManyChat &#8212; Gatilho de Convers&#227;o</div><div class="le-meta"><span class="tag t-p">Automa&#231;&#227;o</span> <span class="tag t-b">Coment&#225;rio &#8594; DM</span> <span class="tag t-o">BOFU</span></div></div></div><div style="font-size:13px;color:#666">Comentar &#8220;TJCE&#8221; ou &#8220;BB&#8221; no post &#8594; recebe link direto no DM. Configurar via ManyChat para ambos os concursos. Converte alcance em venda sem fric&#231;&#227;o.</div></div>
+<!-- Lançamento -->
+<div class="full-width">
+  <div class="lancamento">
+    <h3>⚡ Projeção — Lançamento Decreto PMDF (Agosto) — Valores Líquidos</h3>
+    <table>
+      <tr><th>Cenário</th><th>Vendas</th><th>Receita Líquida</th><th>Comissão SDR</th><th>Fixo</th><th>Total SDR</th></tr>
+      <tr>
+        <td><span class="badge badge-red">Conservador</span></td>
+        <td>30 vendas</td>
+        <td>R$48.900</td>
+        <td>R$2.119</td>
+        <td>R$1.000</td>
+        <td><strong>R$3.119</strong></td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-yellow">Moderado</span></td>
+        <td>60 vendas</td>
+        <td>R$97.800</td>
+        <td>R$5.053</td>
+        <td>R$1.000</td>
+        <td class="highlight"><strong>R$6.053</strong></td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-green">Otimista</span></td>
+        <td>100 vendas</td>
+        <td>R$163.000</td>
+        <td>R$8.965</td>
+        <td>R$1.000</td>
+        <td class="highlight"><strong>R$9.965</strong></td>
+      </tr>
+    </table>
   </div>
 </div>
 
-<!-- ===== ABA 4 OS 10 VIDEOS ===== -->
-<div id="videos" class="pane">
-  <div class="sh"><span class="slabel">04 / Instagram</span><h1 class="stitle">OS 10 V&#205;DEOS</h1><p class="ssub">Conte&#250;dos prontos para gravar. Cada card tem gancho, regra e objetivo de funil.</p></div>
-  <div class="cc" onclick="toggleCC(this)"><div class="cc-hdr"><div class="cc-num">01</div><div class="cc-meta"><div class="cc-tags"><span class="tag t-o">Alcance</span><span class="tag t-b">Engajamento</span><span class="tag t-g">TOFU</span></div><div class="cc-title">Tier List: Melhores Concursos 2026</div></div><span class="cc-xi">+</span></div><div class="cc-body"><div class="cblk"><div><span class="cl">FRACO&nbsp;&nbsp;</span><span class="cw">&#8220;Quais concursos fazer em 2026&#8221;</span></div><div><span class="cl">FORTE&nbsp;&nbsp;</span><span class="cs">&#8220;S tier, A tier ou lixo &#8212; vou rankar os concursos de 2026 ao vivo&#8221;</span></div><div><span class="cl">REGRA&nbsp;&nbsp;</span><span class="cr">Come&#231;a pela classifica&#231;&#227;o, n&#227;o pela lista.</span></div></div></div></div>
-  <div class="cc" onclick="toggleCC(this)"><div class="cc-hdr"><div class="cc-num">02</div><div class="cc-meta"><div class="cc-tags"><span class="tag t-p">Identifica&#231;&#227;o</span><span class="tag t-o">Viraliza&#231;&#227;o</span><span class="tag t-g">TOFU/MOFU</span></div><div class="cc-title">Tier List: Formas de Estudar</div></div><span class="cc-xi">+</span></div><div class="cc-body"><div class="cblk"><div><span class="cl">FRACO&nbsp;&nbsp;</span><span class="cw">&#8220;Como estudar melhor para concurso&#8221;</span></div><div><span class="cl">FORTE&nbsp;&nbsp;</span><span class="cs">&#8220;Seu m&#233;todo de estudo t&#225; no tier S ou no tier lixo?&#8221;</span></div><div><span class="cl">REGRA&nbsp;&nbsp;</span><span class="cr">Provoca&#231;&#227;o antes da informa&#231;&#227;o.</span></div></div></div></div>
-  <div class="cc" onclick="toggleCC(this)"><div class="cc-hdr"><div class="cc-num">03</div><div class="cc-meta"><div class="cc-tags"><span class="tag t-b">Conex&#227;o Emocional</span><span class="tag t-y">MOFU</span></div><div class="cc-title">Motivacional: Voc&#234; n&#227;o reprovou por falta de esfor&#231;o</div></div><span class="cc-xi">+</span></div><div class="cc-body"><div class="cblk"><div><span class="cl">FRACO&nbsp;&nbsp;</span><span class="cw">&#8220;Voc&#234; consegue passar no concurso&#8221;</span></div><div><span class="cl">FORTE&nbsp;&nbsp;</span><span class="cs">&#8220;Voc&#234; n&#227;o reprovou por falta de esfor&#231;o. Reprovou por falta de m&#233;todo.&#8221;</span></div><div><span class="cl">REGRA&nbsp;&nbsp;</span><span class="cr">Diagn&#243;stico real, n&#227;o motiva&#231;&#227;o vazia.</span></div></div></div></div>
-  <div class="cc" onclick="toggleCC(this)"><div class="cc-hdr"><div class="cc-num">04</div><div class="cc-meta"><div class="cc-tags"><span class="tag t-o">TOFU</span><span class="tag t-r">Urg&#234;ncia</span></div><div class="cc-title">Top 5 Concursos 2026</div></div><span class="cc-xi">+</span></div><div class="cc-body"><div class="cblk"><div><span class="cl">FRACO&nbsp;&nbsp;</span><span class="cw">&#8220;Melhores concursos do ano&#8221;</span></div><div><span class="cl">FORTE&nbsp;&nbsp;</span><span class="cs">&#8220;O 1&#186; da lista tem inscri&#231;&#245;es abertas agora e prova em agosto &#8212; voc&#234; ainda d&#225; tempo&#8221;</span></div><div><span class="cl">REGRA&nbsp;&nbsp;</span><span class="cr">Urg&#234;ncia real no gancho, n&#227;o gen&#233;rica.</span></div></div></div></div>
-  <div class="cc" onclick="toggleCC(this)"><div class="cc-hdr"><div class="cc-num">05</div><div class="cc-meta"><div class="cc-tags"><span class="tag t-b">Salvamento</span><span class="tag t-g">TOFU</span></div><div class="cc-title">7 Sites Gratuitos para Estudar</div></div><span class="cc-xi">+</span></div><div class="cc-body"><div class="cblk"><div><span class="cl">FRACO&nbsp;&nbsp;</span><span class="cw">&#8220;Ferramentas para estudar de gra&#231;a&#8221;</span></div><div><span class="cl">FORTE&nbsp;&nbsp;</span><span class="cs">&#8220;Salva esse v&#237;deo &#8212; s&#227;o 7 sites que substituem cursinho de R$2.000&#8221;</span></div><div><span class="cl">REGRA&nbsp;&nbsp;</span><span class="cr">O CTA de salvar vai no gancho, n&#227;o no final.</span></div></div></div></div>
-  <div class="cc" onclick="toggleCC(this)"><div class="cc-hdr"><div class="cc-num">06</div><div class="cc-meta"><div class="cc-tags"><span class="tag t-o">Autoridade</span><span class="tag t-y">MOFU</span></div><div class="cc-title">5 Coisas Que Me Fizeram Passar</div></div><span class="cc-xi">+</span></div><div class="cc-body"><div class="cblk"><div><span class="cl">FRACO&nbsp;&nbsp;</span><span class="cw">&#8220;Como passei em concurso p&#250;blico&#8221;</span></div><div><span class="cl">FORTE&nbsp;&nbsp;</span><span class="cs">&#8220;A primeira coisa que fiz foi parar de estudar muito &#8212; e a&#237; passei&#8221;</span></div><div><span class="cl">REGRA&nbsp;&nbsp;</span><span class="cr">Contra-intuitivo no gancho.</span></div></div></div></div>
-  <div class="cc" onclick="toggleCC(this)"><div class="cc-hdr"><div class="cc-num">07</div><div class="cc-meta"><div class="cc-tags"><span class="tag t-p">Pertencimento</span><span class="tag t-b">Tribo</span></div><div class="cc-title">Piada Interna da Tropa</div></div><span class="cc-xi">+</span></div><div class="cc-body"><div class="cblk"><div><span class="cl">FRACO&nbsp;&nbsp;</span><span class="cw">&#8220;A rotina do concurseiro&#8221;</span></div><div><span class="cl">FORTE&nbsp;&nbsp;</span><span class="cs">&#8220;Comprar PDF que nunca vai abrir mas te d&#225; sensa&#231;&#227;o de preparo &#8212; cl&#225;ssico&#8221;</span></div><div><span class="cl">REGRA&nbsp;&nbsp;</span><span class="cr">Come&#231;a pela situa&#231;&#227;o espec&#237;fica, n&#227;o pelo tema geral.</span></div></div></div></div>
-  <div class="cc" onclick="toggleCC(this)"><div class="cc-hdr"><div class="cc-num">08</div><div class="cc-meta"><div class="cc-tags"><span class="tag t-o">Engajamento</span><span class="tag t-g">Inbox</span></div><div class="cc-title">Desabafo Coletivo</div></div><span class="cc-xi">+</span></div><div class="cc-body"><div class="cblk"><div><span class="cl">FRACO&nbsp;&nbsp;</span><span class="cw">&#8220;Dificuldades do concurso p&#250;blico&#8221;</span></div><div><span class="cl">FORTE&nbsp;&nbsp;</span><span class="cs">&#8220;Quinta-feira &#224; noite. Cheguei do trabalho. Abri o material. Quarenta minutos olhando pra folha sem absorver nada.&#8221;</span></div><div><span class="cl">REGRA&nbsp;&nbsp;</span><span class="cr">Come&#231;a na cena, n&#227;o no tema.</span></div></div></div></div>
-  <div class="cc" onclick="toggleCC(this)"><div class="cc-hdr"><div class="cc-num">09</div><div class="cc-meta"><div class="cc-tags"><span class="tag t-r">Inimigo Comum</span><span class="tag t-o">Viraliza&#231;&#227;o</span></div><div class="cc-title">React do Chefe</div></div><span class="cc-xi">+</span></div><div class="cc-body"><div class="cblk"><div><span class="cl">FRACO&nbsp;&nbsp;</span><span class="cw">&#8220;Pessoas que n&#227;o acreditam em voc&#234;&#8221;</span></div><div><span class="cl">FORTE&nbsp;&nbsp;</span><span class="cs">&#8220;Vou te dizer uma coisa sobre esse chefe &#8212; ele est&#225; correto em uma coisa&#8221;</span></div><div><span class="cl">REGRA&nbsp;&nbsp;</span><span class="cr">O react come&#231;a pela provoca&#231;&#227;o, n&#227;o pela defesa.</span></div></div></div></div>
-  <div class="cc" onclick="toggleCC(this)"><div class="cc-hdr"><div class="cc-num">10</div><div class="cc-meta"><div class="cc-tags"><span class="tag t-r">Urg&#234;ncia Real</span><span class="tag t-y">BOFU</span><span class="tag t-o">Convers&#227;o</span></div><div class="cc-title">TJCE &#8212; Edital Saiu</div></div><span class="cc-xi">+</span></div><div class="cc-body"><div class="cblk"><div><span class="cl">FRACO&nbsp;&nbsp;</span><span class="cw">&#8220;Concurso TJCE abriu inscri&#231;&#245;es&#8221;</span></div><div><span class="cl">FORTE&nbsp;&nbsp;</span><span class="cs">&#8220;79 dias. &#201; o tempo que voc&#234; tem entre hoje e a prova do TJCE. Chega pra passar?&#8221;</span></div><div><span class="cl">REGRA&nbsp;&nbsp;</span><span class="cr">Transforma data em contagem regressiva.</span></div></div></div></div>
+<div class="note-red">
+  🏦 <strong>Taxa da plataforma deduzida:</strong> 4,4% + R$2 por transação. Todos os valores de receita já refletem o líquido recebido após essa dedução.
 </div>
 
-<!-- ===== ABA 5 FUNIL ===== -->
-<div id="funil" class="pane">
-  <div class="sh"><span class="slabel">05 / Ascens&#227;o</span><h1 class="stitle">FUNIL</h1><p class="ssub">Da primeira compra ao back-end. Cada n&#237;vel aumenta o ticket e o compromisso do aluno.</p></div>
-  <div class="funnel">
-    <div class="fl fl1"><div class="fbadge">Front-end &middot; Entrada</div><div class="fprod">CronoMAX &#8212; S&#243; o Cronograma</div><div class="fpr">R$197</div><div class="fdesc">Uma coisa s&#243;. O avatar sabe exatamente o que est&#225; comprando. Gatilho: compra direta via an&#250;ncio ou org&#226;nico.</div></div>
-    <div class="farr"><div class="farr-lbl">P&#225;gina de obrigado</div><div class="farr-line"></div><svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1L6 6L11 1" stroke="#e8661a" stroke-width="1.5"/></svg></div>
-    <div class="fl fl2"><div class="fbadge">Upsell 1 &middot; Imediato</div><div class="fprod">ResuMAX + Quest&#245;es + Guias</div><div class="fpr">R$497 &#8211; R$697</div><div class="fdesc">VSL de 15 min. Avatar j&#225; est&#225; quente. Convers&#227;o alta. Aparece logo ap&#243;s a confirma&#231;&#227;o de compra.</div></div>
-    <div class="farr"><div class="farr-lbl">Dia 30 do cronograma</div><div class="farr-line"></div><svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1L6 6L11 1" stroke="#e8661a" stroke-width="1.5"/></svg></div>
-    <div class="fl fl3"><div class="fbadge">Upsell 2 &middot; Relacionamento</div><div class="fprod">Acompanhamento em Grupo</div><div class="fpr">R$997 &#8211; R$1.497</div><div class="fdesc">&#8220;Voc&#234; chegou at&#233; aqui. Quer que eu v&#225; junto at&#233; o final?&#8221; Mensagem autom&#225;tica no dia 30.</div></div>
-    <div class="farr"><div class="farr-lbl">P&#243;s-aprova&#231;&#227;o</div><div class="farr-line"></div><svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1L6 6L11 1" stroke="#e8661a" stroke-width="1.5"/></svg></div>
-    <div class="fl fl4"><div class="fbadge">Back-end &middot; Confian&#231;a m&#225;xima</div><div class="fprod">Renda e Investimento para o Servidor</div><div class="fpr">TBD</div><div class="fdesc">Confiou no Deypson para passar. Vai confiar para o pr&#243;ximo passo da vida financeira.</div></div>
-  </div>
-  <div class="fmet">
-    <div class="fmc"><div class="fml">Ticket m&#233;dio com upsell</div><div class="fmv">R$375</div></div>
-    <div class="fmc"><div class="fml">CPA vi&#225;vel</div><div class="fmv">R$150</div></div>
-    <div class="fmc"><div class="fml">Margem por venda</div><div class="fmv">R$200+</div></div>
-  </div>
+<div class="note">
+  ⚠️ <strong>Regras:</strong> Comissão calculada sobre valor líquido (após taxa da plataforma). Chargebacks e cancelamentos em até 30 dias são descontados do variável do mês seguinte. Pagamento: fixo todo dia 5, variável todo dia 10 do mês subsequente. Meta mínima: 15 vendas/mês — abaixo disso por 2 meses consecutivos, contrato é revisado.
 </div>
 
-<!-- ===== ABA 6 CHECKLIST ===== -->
-<div id="checklist" class="pane">
-  <div class="sh"><span class="slabel">06 / Execu&#231;&#227;o</span><h1 class="stitle">CHECKLIST</h1><p class="ssub">Tarefas organizadas por prioridade. Clique para marcar como conclu&#237;da.</p></div>
-  <div class="clb">
-    <div class="clb-hdr"><div class="clb-t" style="color:#d94040">&#128308; Cr&#237;tico</div><div style="display:flex;align-items:center;gap:6px"><div class="pbw"><div class="pb" id="pb-c" style="width:0%"></div></div><span class="ptx" id="pt-c">0%</span></div></div>
-    <div class="ci" onclick="ck(this,'c')"><div class="cbox"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" fill="none"/></svg></div><div class="ctxt"><div class="cdesc">Subir produto CronoMAX T&#233;cnico Judici&#225;rio na Kiwify</div><div class="cmeta"><span class="rt rl">Ludmila</span><span class="tt">2&#8211;3h</span></div></div></div>
-    <div class="ci" onclick="ck(this,'c')"><div class="cbox"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" fill="none"/></svg></div><div class="ctxt"><div class="cdesc">Redefinir front: vender S&#211; cronograma por R$197</div><div class="cmeta"><span class="rt rj">Junior</span><span class="rt rd">Deypson</span><span class="tt">1h</span></div></div></div>
-    <div class="ci" onclick="ck(this,'c')"><div class="cbox"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" fill="none"/></svg></div><div class="ctxt"><div class="cdesc">Mapear upsell 1 para p&#225;gina de obrigado</div><div class="cmeta"><span class="rt rj">Junior</span><span class="rt rd">Deypson</span><span class="tt">1h</span></div></div></div>
-    <div class="ci" onclick="ck(this,'c')"><div class="cbox"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" fill="none"/></svg></div><div class="ctxt"><div class="cdesc">Onboarding WhatsApp: mensagem dia 0, 1 e 3 ap&#243;s compra</div><div class="cmeta"><span class="rt rj">Junior</span><span class="tt">2h</span></div></div></div>
-    <div class="ci" onclick="ck(this,'c')"><div class="cbox"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" fill="none"/></svg></div><div class="ctxt"><div class="cdesc">Mapear o que est&#225; incompleto no BB na plataforma</div><div class="cmeta"><span class="rt rj">Junior</span><span class="tt">1h</span></div></div></div>
-    <div class="ci" onclick="ck(this,'c')"><div class="cbox"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" fill="none"/></svg></div><div class="ctxt"><div class="cdesc">Deypson definir prazo para completar o produto INSS</div><div class="cmeta"><span class="rt rd">Deypson</span><span class="tt">30min</span></div></div></div>
-    <div class="ci" onclick="ck(this,'c')"><div class="cbox"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" fill="none"/></svg></div><div class="ctxt"><div class="cdesc">Corrigir p&#225;ginas TJCE e BB: cargo e estado em destaque</div><div class="cmeta"><span class="rt rm">Murilo</span><span class="tt">1h</span></div></div></div>
-  </div>
-  <div class="clb">
-    <div class="clb-hdr"><div class="clb-t" style="color:#e8661a">&#128992; Importante</div><div style="display:flex;align-items:center;gap:6px"><div class="pbw"><div class="pb" id="pb-i" style="width:0%"></div></div><span class="ptx" id="pt-i">0%</span></div></div>
-    <div class="ci" onclick="ck(this,'i')"><div class="cbox"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" fill="none"/></svg></div><div class="ctxt"><div class="cdesc">Criativos est&#225;ticos BB &#8212; m&#237;nimo 5 varia&#231;&#245;es</div><div class="cmeta"><span class="rt rm">Murilo</span><span class="rt rj">Junior</span><span class="tt">3&#8211;4h</span></div></div></div>
-    <div class="ci" onclick="ck(this,'i')"><div class="cbox"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" fill="none"/></svg></div><div class="ctxt"><div class="cdesc">Criativos est&#225;ticos TJCE &#8212; ampliar volume</div><div class="cmeta"><span class="rt rm">Murilo</span><span class="rt rj">Junior</span><span class="tt">2&#8211;3h</span></div></div></div>
-    <div class="ci" onclick="ck(this,'i')"><div class="cbox"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" fill="none"/></svg></div><div class="ctxt"><div class="cdesc">Quiz Inlead para TJCE e BB</div><div class="cmeta"><span class="rt rj">Junior</span><span class="rt rm">Murilo</span><span class="tt">3&#8211;4h</span></div></div></div>
-    <div class="ci" onclick="ck(this,'i')"><div class="cbox"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" fill="none"/></svg></div><div class="ctxt"><div class="cdesc">10 roteiros de Reels prontos para gravar</div><div class="cmeta"><span class="rt rj">Junior</span><span class="tt">3h</span></div></div></div>
-    <div class="ci" onclick="ck(this,'i')"><div class="cbox"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" fill="none"/></svg></div><div class="ctxt"><div class="cdesc">Deypson gravar os 10 Reels em bloco</div><div class="cmeta"><span class="rt rd">Deypson</span><span class="tt">2h</span></div></div></div>
-    <div class="ci" onclick="ck(this,'i')"><div class="cbox"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" fill="none"/></svg></div><div class="ctxt"><div class="cdesc">Murilo editar Reels &#8212; cortes, legendas, identidade</div><div class="cmeta"><span class="rt rm">Murilo</span><span class="tt">4&#8211;5h</span></div></div></div>
-    <div class="ci" onclick="ck(this,'i')"><div class="cbox"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" fill="none"/></svg></div><div class="ctxt"><div class="cdesc">Configurar ManyChat: fluxo TJCE e BB</div><div class="cmeta"><span class="rt rj">Junior</span><span class="tt">2h</span></div></div></div>
-    <div class="ci" onclick="ck(this,'i')"><div class="cbox"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" fill="none"/></svg></div><div class="ctxt"><div class="cdesc">V&#237;deo introdut&#243;rio universal do CronoMAX</div><div class="cmeta"><span class="rt rd">Deypson</span><span class="tt">30min</span></div></div></div>
-    <div class="ci" onclick="ck(this,'i')"><div class="cbox"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" fill="none"/></svg></div><div class="ctxt"><div class="cdesc">Lista de espera BB com lead magnet</div><div class="cmeta"><span class="rt rj">Junior</span><span class="tt">2h</span></div></div></div>
-  </div>
-  <div class="clb">
-    <div class="clb-hdr"><div class="clb-t" style="color:#d4a017">&#128993; M&#233;dio prazo</div><div style="display:flex;align-items:center;gap:6px"><div class="pbw"><div class="pb" id="pb-m" style="width:0%"></div></div><span class="ptx" id="pt-m">0%</span></div></div>
-    <div class="ci" onclick="ck(this,'m')"><div class="cbox"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" fill="none"/></svg></div><div class="ctxt"><div class="cdesc">Manual visual da marca: paleta, tipografia, templates</div><div class="cmeta"><span class="rt rm">Murilo</span><span class="tt">4&#8211;6h</span></div></div></div>
-    <div class="ci" onclick="ck(this,'m')"><div class="cbox"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" fill="none"/></svg></div><div class="ctxt"><div class="cdesc">Roteiro Mini VSL TJCE + BB</div><div class="cmeta"><span class="rt rj">Junior</span><span class="rt rd">Deypson</span><span class="tt">2 dias</span></div></div></div>
-    <div class="ci" onclick="ck(this,'m')"><div class="cbox"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" fill="none"/></svg></div><div class="ctxt"><div class="cdesc">Gravar primeiro v&#237;deo YouTube &#8212; an&#225;lise edital TJCE</div><div class="cmeta"><span class="rt rd">Deypson</span><span class="tt">2&#8211;3h</span></div></div></div>
-    <div class="ci" onclick="ck(this,'m')"><div class="cbox"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" fill="none"/></svg></div><div class="ctxt"><div class="cdesc">Reuni&#227;o semanal fixa toda quinta &#224;s 18h</div><div class="cmeta"><span class="rt rd">Deypson</span><span class="rt rj">Junior</span><span class="rt rm">Murilo</span><span class="rt rl">Ludmila</span><span class="tt">recorrente</span></div></div></div>
-    <div class="ci" onclick="ck(this,'m')"><div class="cbox"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" fill="none"/></svg></div><div class="ctxt"><div class="cdesc">Estruturar produto de mentoria em grupo</div><div class="cmeta"><span class="rt rj">Junior</span><span class="rt rd">Deypson</span><span class="tt">3h</span></div></div></div>
-    <div class="ci" onclick="ck(this,'m')"><div class="cbox"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" fill="none"/></svg></div><div class="ctxt"><div class="cdesc">Radar de editais: cruzar Google Trends + previs&#227;o</div><div class="cmeta"><span class="rt rj">Junior</span><span class="tt">2h</span></div></div></div>
-  </div>
-</div>
-
-<!-- ===== ABA 7 TJCE ===== -->
-<div id="tjce" class="pane">
-  <div class="sh"><span class="slabel">07 / Concurso ativo</span><h1 class="stitle">TJCE 2026</h1><p class="ssub">Tribunal de Justi&#231;a do Cear&#225; &#8212; edital publicado. Janela de oportunidade aberta.</p></div>
-  <div class="dstrip">
-    <div class="dcell"><div class="dlbl">Edital</div><div class="dval g">&#10003; Publicado</div></div>
-    <div class="dcell"><div class="dlbl">Publica&#231;&#227;o</div><div class="dval">15/05/2026</div></div>
-    <div class="dcell"><div class="dlbl">Vagas</div><div class="dval o">24 + CR</div></div>
-    <div class="dcell"><div class="dlbl">Sal&#225;rio T&#233;cnico</div><div class="dval">R$5.381</div></div>
-    <div class="dcell"><div class="dlbl">Sal&#225;rio Analista</div><div class="dval">R$8.829</div></div>
-    <div class="dcell"><div class="dlbl">Banca</div><div class="dval o">FCC</div></div>
-    <div class="dcell"><div class="dlbl">Inscri&#231;&#245;es at&#233;</div><div class="dval y">22/06/2026</div></div>
-    <div class="dcell"><div class="dlbl">Prova</div><div class="dval">09/08/2026</div></div>
-  </div>
-  <div class="alert">&#9888;&#65039; <strong>Alerta cr&#237;tico:</strong> A FCC cobra reda&#231;&#227;o dissertativa valendo 50% da nota. Principal fator de reprova&#231;&#227;o. O CronoMAX precisa ter m&#243;dulo de reda&#231;&#227;o &#8212; isso &#233; diferencial competitivo direto.</div>
-  <div class="g2" style="margin-bottom:22px">
-    <div class="card"><div class="ctag c-yel">&#128260; Em produ&#231;&#227;o</div><div class="ctitle">CronoMAX T&#233;cnico Judici&#225;rio</div><div class="cbody">Produto em desenvolvimento. Precisa estar pronto antes do pico de inscri&#231;&#245;es (at&#233; 22/06).</div></div>
-    <div class="card"><div class="ctag c-grn">&#10003; Ativo</div><div class="ctitle">CronoMAX T&#233;cnico Administrativo</div><div class="cbody">Produto ativo na plataforma. Volume de criativos precisa ser ampliado para o per&#237;odo de inscri&#231;&#245;es.</div></div>
-  </div>
-  <h3 style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#444;margin-bottom:10px">Mat&#233;rias que mais caem &#8212; FCC</h3>
-  <div class="ml" style="margin-bottom:22px">
-    <div class="mi"><span style="color:#e8661a;font-size:16px">&#128221;</span><div><div class="mn">Portugu&#234;s</div><div class="ms">Lei seca + reda&#231;&#227;o dissertativa (peso m&#225;ximo na FCC)</div></div></div>
-    <div class="mi"><span style="color:#e8661a;font-size:16px">&#9878;&#65039;</span><div><div class="mn">Direito Constitucional</div><div class="ms">Organiza&#231;&#227;o do Judici&#225;rio + direitos fundamentais</div></div></div>
-    <div class="mi"><span style="color:#e8661a;font-size:16px">&#127963;&#65039;</span><div><div class="mn">Direito Administrativo</div><div class="ms">Atos administrativos + poderes da administra&#231;&#227;o</div></div></div>
-    <div class="mi"><span style="color:#e8661a;font-size:16px">&#128187;</span><div><div class="mn">Inform&#225;tica</div><div class="ms">Seguran&#231;a da informa&#231;&#227;o + pacote Office</div></div></div>
-  </div>
-  <div class="g2">
-    <div class="card"><span class="ctag c-red">Urgente</span><div class="ctitle">Subir produto judici&#225;rio</div><div class="cbody">Produto precisa estar na plataforma antes do fechamento de inscri&#231;&#245;es (22/06).</div></div>
-    <div class="card"><span class="ctag c-ora">Importante</span><div class="ctitle">Criativos est&#225;ticos</div><div class="cbody">M&#237;nimo 5 varia&#231;&#245;es de criativos para an&#250;ncio imediato.</div></div>
-    <div class="card"><span class="ctag c-ora">Importante</span><div class="ctitle">Conte&#250;do org&#226;nico</div><div class="cbody">2 Reels/semana espec&#237;ficos para TJCE. Urg&#234;ncia e an&#225;lise de edital.</div></div>
-    <div class="card"><span class="ctag c-yel">M&#233;dio prazo</span><div class="ctitle">Quiz Inlead</div><div class="cbody">Quiz configurado para capta&#231;&#227;o de leads qualificados para TJCE.</div></div>
-  </div>
-</div>
-
-<!-- ===== ABA 8 BANCO DO BRASIL ===== -->
-<div id="bb" class="pane">
-  <div class="sh"><span class="slabel">08 / Pr&#233;-edital</span><h1 class="stitle">BANCO DO BRASIL</h1><p class="ssub">Edital iminente. O maior pico de receita do ano est&#225; chegando &#8212; e o projeto precisa estar pronto antes.</p></div>
-  <div class="dstrip">
-    <div class="dcell"><div class="dlbl">Status</div><div class="dval y">&#9203; Iminente</div></div>
-    <div class="dcell"><div class="dlbl">Vagas previstas</div><div class="dval o">7.000+</div></div>
-    <div class="dcell"><div class="dlbl">Sal&#225;rio</div><div class="dval">R$6.000+</div></div>
-    <div class="dcell"><div class="dlbl">PLR</div><div class="dval g">Incluso</div></div>
-    <div class="dcell"><div class="dlbl">N&#237;vel</div><div class="dval">M&#233;dio</div></div>
-    <div class="dcell"><div class="dlbl">Banca</div><div class="dval o">CESGRANRIO</div></div>
-  </div>
-  <div class="alert">&#127942; <strong>Maior oportunidade do ano:</strong> Quando o BB abrir, todo concurseiro do Brasil vai parar tudo. &#201; o maior pico de receita de 2026. O produto precisa estar 100% pronto antes do edital &#8212; n&#227;o depois.</div>
-  <h3 style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#444;margin-bottom:10px">Plano pr&#233;-edital</h3>
-  <div class="tl" style="margin-bottom:22px">
-    <div class="tli"><div class="tld"><div class="tldi"></div></div><div class="tlc"><div class="tll">Agora</div><div class="tlt">Lista de espera ativa + conte&#250;do org&#226;nico semanal sobre BB. Todo post deve direcionar para a lista.</div></div></div>
-    <div class="tli"><div class="tld"><div class="tldi"></div></div><div class="tlc"><div class="tll">Pr&#233;-edital</div><div class="tlt">Produto 100% pronto na plataforma. Criativos finalizados. P&#225;gina de vendas testada. Time em standby para escala imediata.</div></div></div>
-    <div class="tli"><div class="tld"><div class="tldi"></div></div><div class="tlc"><div class="tll">Dia do edital</div><div class="tlt">Escala imediata de an&#250;ncios + remarketing para toda a lista de espera. Janela de 72h &#233; cr&#237;tica.</div></div></div>
-  </div>
-  <h3 style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#444;margin-bottom:10px">Mat&#233;rias que mais caem &#8212; CESGRANRIO</h3>
-  <div class="ml" style="margin-bottom:22px">
-    <div class="mi"><span style="color:#e8661a;font-size:16px">&#127974;</span><div><div class="mn">Conhecimentos Banc&#225;rios</div><div class="ms">Sistema financeiro + produtos banc&#225;rios</div></div></div>
-    <div class="mi"><span style="color:#e8661a;font-size:16px">&#128202;</span><div><div class="mn">Matem&#225;tica Financeira</div><div class="ms">Juros simples e compostos (4+ quest&#245;es garantidas)</div></div></div>
-    <div class="mi"><span style="color:#e8661a;font-size:16px">&#128221;</span><div><div class="mn">Portugu&#234;s</div><div class="ms">Interpreta&#231;&#227;o contextual &#8212; diferente da FCC</div></div></div>
-    <div class="mi"><span style="color:#e8661a;font-size:16px">&#129504;</span><div><div class="mn">Racioc&#237;nio L&#243;gico</div><div class="ms">Proposi&#231;&#245;es + sequ&#234;ncias num&#233;ricas</div></div></div>
-    <div class="mi"><span style="color:#e8661a;font-size:16px">&#128185;</span><div><div class="mn">Atualidades do Mercado</div><div class="ms">PIX + tipos de investimento</div></div></div>
-  </div>
-  <div class="g3">
-    <div class="card"><span class="sb sa">&#10003; Ativo</span><div class="ctitle" style="margin-top:8px">Landing page</div><div class="cbody">P&#225;gina de captura para lista de espera.</div></div>
-    <div class="card"><span class="sb sw">&#128260; Em produ&#231;&#227;o</span><div class="ctitle" style="margin-top:8px">CronoMAX BB</div><div class="cbody">Produto em desenvolvimento. Concluir antes do edital.</div></div>
-    <div class="card"><span class="sb sp">&#10007; Pendente</span><div class="ctitle" style="margin-top:8px">Criativos est&#225;ticos</div><div class="cbody">Nenhum criativo pronto. Urgente criar 5+ varia&#231;&#245;es.</div></div>
-  </div>
-</div>
-
-<!-- ===== ABA 9 YOUTUBE ===== -->
-<div id="youtube" class="pane">
-  <div class="sh"><span class="slabel">09 / Canal</span><h1 class="stitle">YOUTUBE</h1><p class="ssub">O canal certo converte mais que qualquer Reels. Quem assiste 10 minutos est&#225; dispon&#237;vel para comprar.</p></div>
-  <div class="yt-insight"><p>&#8220;30k views num v&#237;deo de an&#225;lise de edital converte mais em venda do que 1 milh&#227;o de views num Reels gen&#233;rico. Quem assiste 10 minutos est&#225; dispon&#237;vel para comprar.&#8221;</p></div>
-  <div class="cads">
-    <div class="cadc"><div style="font-size:18px;margin-bottom:6px">&#128197;</div><div class="cadv">1/sem</div><div class="cads2">Frequ&#234;ncia m&#237;nima</div></div>
-    <div class="cadc"><div style="font-size:18px;margin-bottom:6px">&#9201;&#65039;</div><div class="cadv">8&#8211;20min</div><div class="cads2">Dura&#231;&#227;o ideal</div></div>
-    <div class="cadc"><div style="font-size:18px;margin-bottom:6px">&#128444;&#65039;</div><div class="cadv">Fixo</div><div class="cads2">Template de thumbnail</div></div>
-    <div class="cadc"><div style="font-size:18px;margin-bottom:6px">&#128269;</div><div class="cadv">SEO</div><div class="cads2">T&#237;tulo com busca ativa</div></div>
-  </div>
-  <h3 style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#444;margin-bottom:10px">Temas priorit&#225;rios</h3>
-  <div class="g2" style="margin-bottom:22px">
-    <div class="card"><span class="ctag c-red">SEO alto</span><div class="ctitle">An&#225;lise completa do edital TJCE 2026</div><div class="cbody">Busca ativa &#8212; candidato que procura j&#225; est&#225; aquecido para comprar.</div></div>
-    <div class="card"><span class="ctag c-ora">Hist&#243;ria &#226;ncora</span><div class="ctitle">Como passei em 4 concursos trabalhando 8h</div><div class="cbody">V&#237;deo evergreen de autoridade. Repete o bord&#227;o central da marca.</div></div>
-    <div class="card"><span class="ctag c-ora">Demonstra&#231;&#227;o</span><div class="ctitle">O m&#233;todo ResuMAX explicado do zero</div><div class="cbody">Aquecimento direto para compra do produto. Demonstra antes de vender.</div></div>
-    <div class="card"><span class="ctag c-yel">Aquecimento</span><div class="ctitle">Cronograma de 90 dias &#8212; como funciona</div><div class="cbody">V&#237;deo de produto sem parecer propaganda. Avatar entende o valor antes de ver o pre&#231;o.</div></div>
-    <div class="card"><span class="ctag c-blu">Pr&#233;-edital</span><div class="ctitle">An&#225;lise edital Banco do Brasil 2026</div><div class="cbody">Publicar antes do edital. Captura busca org&#226;nica no momento do lan&#231;amento.</div></div>
-    <div class="card"><span class="ctag c-pur">D&#250;vida universal</span><div class="ctitle">TJCE vs BB &#8212; qual fazer em 2026?</div><div class="cbody">Pergunta que todo concurseiro tem. Alta taxa de conclus&#227;o de v&#237;deo.</div></div>
-  </div>
-  <h3 style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#444;margin-bottom:10px">Regra de SEO &#8212; padr&#227;o por v&#237;deo</h3>
-  <div class="seoblk">
-    <div><span class="sk">t&#237;tulo&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="ss">&#8594; </span><span class="sv">termo principal + gatilho emocional</span><span class="sc"> // m&#225;x. 60 caracteres</span></div>
-    <div><span class="sk">roteiro&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="ss">&#8594; </span><span class="sv">mencionar o termo 20&#8211;30x naturalmente</span><span class="sc"> // ao longo do v&#237;deo</span></div>
-    <div><span class="sk">descri&#231;&#227;o&nbsp;&nbsp;&nbsp;</span><span class="ss">&#8594; </span><span class="sv">200+ palavras com o termo e sin&#244;nimos</span></div>
-    <div><span class="sk">thumbnail&nbsp;&nbsp;&nbsp;</span><span class="ss">&#8594; </span><span class="sv">rosto + n&#250;mero/dado + cor laranja</span><span class="sc"> // padr&#227;o fixo sempre</span></div>
-  </div>
-</div>
-
-<script>
-function openTab(e,id){
-  document.querySelectorAll(".pane").forEach(p=>p.classList.remove("on"));
-  document.querySelectorAll(".tb").forEach(b=>b.classList.remove("on"));
-  document.getElementById(id).classList.add("on");
-  e.currentTarget.classList.add("on");
-}
-function openLeTab(e,id){
-  document.querySelectorAll(".le-pane").forEach(p=>p.classList.remove("on"));
-  document.querySelectorAll(".le-tb").forEach(b=>b.classList.remove("on"));
-  document.getElementById(id).classList.add("on");
-  e.currentTarget.classList.add("on");
-}
-function toggleAcc(el){el.classList.toggle("open");}
-function toggleCC(el){el.classList.toggle("open");}
-var counts={c:0,i:0,m:0},totals={c:7,i:9,m:6};
-function ck(el,g){
-  el.classList.toggle("done");
-  counts[g]+=el.classList.contains("done")?1:-1;
-  var p=Math.round(counts[g]/totals[g]*100);
-  document.getElementById("pb-"+g).style.width=p+"%";
-  document.getElementById("pt-"+g).textContent=p+"%";
-}
-</script>
 </body>
 </html>
